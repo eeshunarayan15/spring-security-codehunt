@@ -22,7 +22,13 @@ public class UserDetailsImpl implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         System.out.println("UserDetailsImpl : getAuthorities method is called");
         HashSet<SimpleGrantedAuthority> set = new HashSet<>();
-        set.add(new SimpleGrantedAuthority(signUpRequest.getRole()));
+        if (signUpRequest.getRoles() != null) {
+            // Loops through all roles in the roles set and adds each as a GrantedAuthority.
+            // Supports multiple roles for each user.
+            for (String role : signUpRequest.getRoles()) {
+                set.add(new SimpleGrantedAuthority(role));
+            }
+        }
         return set;
     }
 
